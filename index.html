@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的暑假遊玩心得｜台南府城・夏日手札</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文襯線體與無襯線體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* 府城手札色彩與質感系統 */
+    :root {
+      --paper-bg: #FAF6F0;
+      --paper-card: #FFFDF9;
+      --brick-red: #B84A39;
+      --tainan-gold: #D99B26;
+      --ink-dark: #2C2520;
+      --ink-muted: #6B5E54;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      /* 細膩暖米白和紙紋理背景 */
+      background-image: 
+        radial-gradient(rgba(184, 74, 57, 0.05) 1px, transparent 0),
+        radial-gradient(rgba(217, 155, 38, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      overflow-x: hidden;
+    }
+
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* 手札紙張陰影與邊框 */
+    .journal-sheet {
+      background-color: var(--paper-card);
+      border: 1px solid rgba(184, 74, 57, 0.16);
+      box-shadow: 0 12px 32px -8px rgba(44, 37, 32, 0.08), 0 2px 6px rgba(44, 37, 32, 0.04);
+    }
+
+    /* 復古郵戳印章樣式 */
+    .postmark-stamp {
+      border: 2px dashed rgba(184, 74, 57, 0.55);
+      color: #B84A39;
+      transform: rotate(-8deg);
+      user-select: none;
+    }
+
+    /* 拍立得照片卡片 */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 12px 12px 24px 12px;
+      box-shadow: 0 10px 25px rgba(44, 37, 32, 0.12);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.03) !important;
+    }
+
+    /* 3D 翻轉明信片特效 */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 首字下沉裝飾（雜誌排版感） */
+    .drop-cap::first-letter {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2.75rem;
+      font-weight: 900;
+      float: left;
+      line-height: 1;
+      margin-right: 0.6rem;
+      margin-top: 0.15rem;
+      color: #B84A39;
+    }
+
+    /* 柔和進場動畫 */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.7s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#B84A39]/20 selection:text-[#B84A39]">
+
+  <!-- 頂部細緻紅磚色裝飾邊條 -->
+  <div class="h-2 w-full bg-gradient-to-r from-[#B84A39] via-[#D99B26] to-[#B84A39]"></div>
+
+  <!-- ========================================== -->
+  <!-- 1. 主視覺 Hero 區塊 -->
+  <!-- ========================================== -->
+  <header class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="journal-sheet rounded-3xl p-6 sm:p-12 relative overflow-hidden animate-fade-up">
+      
+      <!-- 右上角復古郵戳裝飾 -->
+      <div class="postmark-stamp hidden sm:flex flex-col items-center justify-center w-28 h-28 rounded-full absolute top-7 right-8 opacity-80 pointer-events-none">
+        <span class="text-[10px] tracking-widest font-bold">TAINAN • TAIWAN</span>
+        <span class="font-serif-tc font-black text-base my-0.5">府城行旅</span>
+        <span class="text-[10px] border-t border-[#B84A39]/50 pt-0.5">SUMMER MEMORIES</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- 左側文字區 -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- 主題標籤 -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#B84A39]/10 border border-[#B84A39]/25 text-[#B84A39] text-xs sm:text-sm font-bold tracking-wider">
+            <span>🏮 台南府城・夏日記憶</span>
+            <span>•</span>
+            <span>TRAVEL JOURNAL</span>
+          </div>
+
+          <!-- 主標題 -->
+          <h1 class="font-serif-tc text-3xl sm:text-5xl font-black text-[#2C2520] leading-tight tracking-tight">
+            我的暑假遊玩心得
+          </h1>
+
+          <!-- 副標題 -->
+          <p class="text-base sm:text-lg text-[#6B5E54] font-medium leading-relaxed">
+            國三前的充電之旅・<span class="text-[#B84A39] font-bold">安平老街</span>・<span class="text-[#B84A39] font-bold">安平古堡</span>・<span class="text-[#D99B26] font-bold">花園夜市</span>
+          </p>
+
+          <!-- 小引言標籤列 -->
+          <div class="pt-2 flex flex-wrap gap-2.5 text-xs sm:text-sm text-[#6B5E54]">
+            <span class="px-3 py-1 rounded-xl bg-[#FAF6F0] border border-[#D99B26]/30">🍜 府城美食巡禮</span>
+            <span class="px-3 py-1 rounded-xl bg-[#FAF6F0] border border-[#B84A39]/30">🏰 歷史古蹟巡禮</span>
+            <span class="px-3 py-1 rounded-xl bg-[#FAF6F0] border border-[#D99B26]/30">👨‍👩‍👧‍👦 珍貴家庭時光</span>
+          </div>
+        </div>
+
+        <!-- 右側拍立得拼貼裝飾 -->
+        <div class="lg:col-span-5 flex justify-center items-center gap-4 pt-2 lg:pt-0">
+          <!-- 拍立得 1 -->
+          <div class="polaroid-card rounded-xl w-40 sm:w-44 -rotate-3">
+            <div class="h-32 sm:h-36 rounded-lg bg-gradient-to-br from-[#B84A39] to-[#8E3527] flex flex-col items-center justify-center text-white p-3 text-center relative overflow-hidden">
+              <!-- 復古紅磚幾何裝飾 -->
+              <svg class="w-12 h-12 mb-1.5 text-[#FDE68A]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 21V9l8-5 8 5v12M9 21v-6h6v6" />
+              </svg>
+              <span class="font-serif-tc font-bold text-sm tracking-widest">安平古堡</span>
+              <span class="text-[10px] text-amber-200/90 mt-0.5">百年紅磚記憶</span>
+            </div>
+            <p class="font-serif-tc text-center text-xs font-bold text-[#2C2520] mt-3">
+              # 走進歷史課本裡
+            </p>
+          </div>
+
+          <!-- 拍立得 2 -->
+          <div class="polaroid-card rounded-xl w-40 sm:w-44 rotate-3 mt-6">
+            <div class="h-32 sm:h-36 rounded-lg bg-gradient-to-br from-[#D99B26] to-[#B47B14] flex flex-col items-center justify-center text-white p-3 text-center">
+              <span class="text-4xl mb-1.5">🏮</span>
+              <span class="font-serif-tc font-bold text-sm tracking-widest">花園夜市</span>
+              <span class="text-[10px] text-amber-100 mt-0.5">燈火與美食饗宴</span>
+            </div>
+            <p class="font-serif-tc text-center text-xs font-bold text-[#2C2520] mt-3">
+              # 越夜越熱鬧的笑聲
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12 pb-16">
+
+    <!-- ========================================== -->
+    <!-- 2. 行程亮點時間軸 / 卡片 -->
+    <!-- ========================================== -->
+    <section aria-labelledby="timeline-heading">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">ITINERARY HIGHLIGHTS</span>
+          <h2 id="timeline-heading" class="font-serif-tc text-2xl sm:text-3xl font-black text-[#2C2520]">
+            府城一日漫遊足跡
+          </h2>
+        </div>
+        <div class="hidden sm:block h-px flex-1 bg-[#B84A39]/20 ml-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 卡片 1：上午／下午 -->
+        <div class="journal-sheet rounded-2xl p-6 border-t-4 border-t-[#B84A39] hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-[#B84A39]/10 text-[#B84A39] text-xs font-bold">
+              ☀️ 上午／下午
+            </span>
+            <span class="text-2xl">🏰</span>
+          </div>
+          <h3 class="font-serif-tc text-xl font-bold text-[#2C2520] mb-2">
+            安平老街與安平古堡
+          </h3>
+          <p class="text-sm text-[#6B5E54] leading-relaxed mb-4">
+            穿梭在古老紅磚建築與熱鬧人潮中，大口品嘗牛肉湯、蝦餅與消暑冰淇淋，並親眼見證課本裡的歷史古蹟。
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-medium text-[#B84A39]">
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#牛肉湯</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#安平蝦餅</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#歷史古蹟</span>
+          </div>
+        </div>
+
+        <!-- 卡片 2：夜晚 -->
+        <div class="journal-sheet rounded-2xl p-6 border-t-4 border-t-[#D99B26] hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-[#D99B26]/15 text-[#9A6B12] text-xs font-bold">
+              🌙 璀璨夜晚
+            </span>
+            <span class="text-2xl">🎡</span>
+          </div>
+          <h3 class="font-serif-tc text-xl font-bold text-[#2C2520] mb-2">
+            花園夜市美食與遊戲
+          </h3>
+          <p class="text-sm text-[#6B5E54] leading-relaxed mb-4">
+            在燈火通明的夜市裡和家人邊走邊聊，尋找各式各樣的道地小吃、體驗趣味小遊戲，走到腳酸依然超開心。
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-medium text-[#9A6B12]">
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#夜市小吃</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#趣味小遊戲</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#熱鬧氛圍</span>
+          </div>
+        </div>
+
+        <!-- 卡片 3：心情收穫 -->
+        <div class="journal-sheet rounded-2xl p-6 border-t-4 border-t-[#6B5E54] hover:-translate-y-1 transition-transform duration-300">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-[#6B5E54]/15 text-[#2C2520] text-xs font-bold">
+              ✨ 心情收穫
+            </span>
+            <span class="text-2xl">🔋</span>
+          </div>
+          <h3 class="font-serif-tc text-xl font-bold text-[#2C2520] mb-2">
+            家庭時光與國三能量
+          </h3>
+          <p class="text-sm text-[#6B5E54] leading-relaxed mb-4">
+            在升上國三、課業壓力變大前，更加珍惜與家人相處的每一刻，為自己充飽繼續努力讀書的力量。
+          </p>
+          <div class="flex flex-wrap gap-1.5 text-xs font-medium text-[#2C2520]">
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#陪伴最珍貴</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#適時休息</span>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF6F0]">#國三加油</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. 完整遊記正文區（支援原文／潤飾版切換與字級調整） -->
+    <!-- ========================================== -->
+    <section aria-labelledby="essay-heading">
+      <div class="journal-sheet rounded-3xl p-6 sm:p-10 lg:p-12 relative">
+        
+        <!-- 頂部工具列：版本切換 + 字體大小調整 -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-[#B84A39]/15">
+          <div>
+            <span class="text-xs font-bold tracking-widest text-[#B84A39] uppercase">ESSAY & REFLECTION</span>
+            <h2 id="essay-heading" class="font-serif-tc text-2xl sm:text-3xl font-black text-[#2C2520] mt-0.5">
+              我的暑假遊玩心得
+            </h2>
+          </div>
+
+          <!-- 互動控制區 -->
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- 原文版 / 潤飾版 切換開關 -->
+            <div class="inline-flex p-1 rounded-xl bg-[#FAF6F0] border border-[#B84A39]/20" role="group" aria-label="文章版本切換">
+              <button
+                id="btn-original"
+                class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-[#B84A39] text-white shadow-sm cursor-pointer"
+              >
+                ✍️ 原文版
+              </button>
+              <button
+                id="btn-polished"
+                class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-[#6B5E54] hover:text-[#2C2520] cursor-pointer"
+              >
+                ✨ 作文潤飾版
+              </button>
+            </div>
+
+            <!-- 字體大小調整 -->
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#FAF6F0] border border-[#D99B26]/30" role="group" aria-label="字體大小調整">
+              <span class="text-xs text-[#6B5E54] pl-2 pr-1 font-medium">字級</span>
+              <button
+                data-size="sm"
+                class="font-size-btn px-2.5 py-1 rounded-lg text-xs font-bold text-[#6B5E54] hover:bg-white transition-colors cursor-pointer"
+              >
+                小
+              </button>
+              <button
+                data-size="md"
+                class="font-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#D99B26] text-white shadow-sm transition-colors cursor-pointer"
+              >
+                中
+              </button>
+              <button
+                data-size="lg"
+                class="font-size-btn px-2.5 py-1 rounded-lg text-xs font-bold text-[#6B5E54] hover:bg-white transition-colors cursor-pointer"
+              >
+                大
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 版本提示小標籤 -->
+        <div id="version-badge" class="mb-6 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#FAF6F0] border border-[#B84A39]/20 text-xs text-[#6B5E54]">
+          <span class="w-2 h-2 rounded-full bg-[#B84A39]"></span>
+          <span>目前顯示：<strong>原始手稿版本</strong>（一字不漏完整保留）</span>
+        </div>
+
+        <!-- 文章四段落內容容器 -->
+        <article id="essay-content" class="space-y-6 text-[#2C2520] text-base sm:text-lg leading-loose tracking-wide font-normal">
+          <!-- 內容由 JavaScript 動態渲染（預設載入原文版） -->
+        </article>
+
+        <!-- 文末手札落款 -->
+        <div class="mt-10 pt-6 border-t border-dashed border-[#B84A39]/25 flex flex-wrap items-center justify-between gap-3 text-sm text-[#6B5E54]">
+          <span class="font-serif-tc italic">「懂得適時放鬆的人，才能走得更遠。」</span>
+          <span class="font-bold text-[#B84A39]">📍 紀錄於台南・升國三前的夏天</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. 互動式台南美食與景點明信片牆 -->
+    <!-- ========================================== -->
+    <section aria-labelledby="postcard-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#D99B26] uppercase">INTERACTIVE POSTCARDS</span>
+          <h2 id="postcard-heading" class="font-serif-tc text-2xl sm:text-3xl font-black text-[#2C2520]">
+            府城記憶明信片牆
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#6B5E54] font-medium">
+          👆 點擊任一張明信片，翻開背後的旅遊小記憶與心情小語
+        </p>
+      </div>
+
+      <!-- 5 張互動翻轉明信片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="postcard-grid">
+        <!-- 明信片 1：鮮甜牛肉湯 -->
+        <div class="flip-card h-64" tabindex="0" role="button" aria-label="鮮甜牛肉湯明信片，點擊翻轉">
+          <div class="flip-card-inner">
+            <!-- 正面 -->
+            <div class="flip-card-front journal-sheet p-6 flex flex-col justify-between border-b-4 border-b-[#B84A39]">
+              <div class="flex justify-between items-start">
+                <span class="text-4xl">🍲</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B84A39]/10 text-[#B84A39]">安平美食 #01</span>
+              </div>
+              <div>
+                <h3 class="font-serif-tc text-xl font-black text-[#2C2520] mb-1">鮮甜牛肉湯</h3>
+                <p class="text-xs text-[#6B5E54]">台南必吃靈魂早午餐・暖胃又滿足</p>
+              </div>
+              <div class="text-xs font-bold text-[#B84A39] flex items-center justify-end gap-1">
+                <span>點擊翻看小語</span>
+                <span>↻</span>
+              </div>
+            </div>
+            <!-- 背面 -->
+            <div class="flip-card-back bg-[#B84A39] text-white p-6 flex flex-col justify-between shadow-lg">
+              <div class="flex justify-between items-center border-b border-white/25 pb-2">
+                <span class="font-serif-tc font-bold text-sm">POSTCARD • 台南</span>
+                <span class="text-xs border border-white/50 px-1.5 py-0.5 rounded">STAMP</span>
+              </div>
+              <p class="text-sm leading-relaxed my-auto font-medium">
+                「雖然台南的天氣非常炎熱，但喝到自己最喜歡的鮮甜牛肉湯時，所有的暑氣彷彿都消散了，心裡覺得超級開心！」
+              </p>
+              <div class="text-xs text-amber-200 text-right">—— 安平老街味蕾記憶</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 明信片 2：香脆安平蝦餅 -->
+        <div class="flip-card h-64" tabindex="0" role="button" aria-label="香脆安平蝦餅明信片，點擊翻轉">
+          <div class="flip-card-inner">
+            <!-- 正面 -->
+            <div class="flip-card-front journal-sheet p-6 flex flex-col justify-between border-b-4 border-b-[#D99B26]">
+              <div class="flex justify-between items-start">
+                <span class="text-4xl">🦐</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D99B26]/15 text-[#9A6B12]">安平美食 #02</span>
+              </div>
+              <div>
+                <h3 class="font-serif-tc text-xl font-black text-[#2C2520] mb-1">香脆安平蝦餅</h3>
+                <p class="text-xs text-[#6B5E54]">老街散步最佳良伴・滿滿海味香氣</p>
+              </div>
+              <div class="text-xs font-bold text-[#9A6B12] flex items-center justify-end gap-1">
+                <span>點擊翻看小語</span>
+                <span>↻</span>
+              </div>
+            </div>
+            <!-- 背面 -->
+            <div class="flip-card-back bg-[#D99B26] text-white p-6 flex flex-col justify-between shadow-lg">
+              <div class="flex justify-between items-center border-b border-white/25 pb-2">
+                <span class="font-serif-tc font-bold text-sm">POSTCARD • 安平</span>
+                <span class="text-xs border border-white/50 px-1.5 py-0.5 rounded">STAMP</span>
+              </div>
+              <p class="text-sm leading-relaxed my-auto font-medium">
+                「走在熱鬧的安平老街上，兩旁都是特色小吃與古老建築，手裡拿著香脆可口的蝦餅邊走邊吃，這就是放假的幸福感！」
+              </p>
+              <div class="text-xs text-amber-100 text-right">—— 喀滋作響的快樂</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 明信片 3：消暑冰淇淋 -->
+        <div class="flip-card h-64" tabindex="0" role="button" aria-label="消暑冰淇淋明信片，點擊翻轉">
+          <div class="flip-card-inner">
+            <!-- 正面 -->
+            <div class="flip-card-front journal-sheet p-6 flex flex-col justify-between border-b-4 border-b-[#B84A39]">
+              <div class="flex justify-between items-start">
+                <span class="text-4xl">🍦</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B84A39]/10 text-[#B84A39]">夏日甜點 #03</span>
+              </div>
+              <div>
+                <h3 class="font-serif-tc text-xl font-black text-[#2C2520] mb-1">消暑冰淇淋</h3>
+                <p class="text-xs text-[#6B5E54]">艷陽下的清涼救星・甜在心頭</p>
+              </div>
+              <div class="text-xs font-bold text-[#B84A39] flex items-center justify-end gap-1">
+                <span>點擊翻看小語</span>
+                <span>↻</span>
+              </div>
+            </div>
+            <!-- 背面 -->
+            <div class="flip-card-back bg-[#8E3527] text-white p-6 flex flex-col justify-between shadow-lg">
+              <div class="flex justify-between items-center border-b border-white/25 pb-2">
+                <span class="font-serif-tc font-bold text-sm">POSTCARD • 夏日</span>
+                <span class="text-xs border border-white/50 px-1.5 py-0.5 rounded">STAMP</span>
+              </div>
+              <p class="text-sm leading-relaxed my-auto font-medium">
+                「台南夏天的太陽超級熱情！在炎熱的天氣裡來上一支冰涼的冰淇淋，瞬間降溫又療癒，心情也跟著亮了起來。」
+              </p>
+              <div class="text-xs text-amber-200 text-right">—— 盛夏最甜的回憶</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 明信片 4：安平古堡 -->
+        <div class="flip-card h-64" tabindex="0" role="button" aria-label="安平古堡明信片，點擊翻轉">
+          <div class="flip-card-inner">
+            <!-- 正面 -->
+            <div class="flip-card-front journal-sheet p-6 flex flex-col justify-between border-b-4 border-b-[#6B5E54]">
+              <div class="flex justify-between items-start">
+                <span class="text-4xl">🏯</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#6B5E54]/15 text-[#2C2520]">歷史古蹟 #04</span>
+              </div>
+              <div>
+                <h3 class="font-serif-tc text-xl font-black text-[#2C2520] mb-1">安平古堡</h3>
+                <p class="text-xs text-[#6B5E54]">走進歷史課本現場・紅磚歲月</p>
+              </div>
+              <div class="text-xs font-bold text-[#6B5E54] flex items-center justify-end gap-1">
+                <span>點擊翻看小語</span>
+                <span>↻</span>
+              </div>
+            </div>
+            <!-- 背面 -->
+            <div class="flip-card-back bg-[#3D332C] text-white p-6 flex flex-col justify-between shadow-lg">
+              <div class="flex justify-between items-center border-b border-white/25 pb-2">
+                <span class="font-serif-tc font-bold text-sm">POSTCARD • 古蹟</span>
+                <span class="text-xs border border-white/50 px-1.5 py-0.5 rounded">STAMP</span>
+              </div>
+              <p class="text-sm leading-relaxed my-auto font-medium">
+                「親眼看到以前留下來的古老歷史建築，原本歷史課本裡的文字突然變得好立體，讓我對台灣歷史有了更深刻的印象！」
+              </p>
+              <div class="text-xs text-amber-200 text-right">—— 國三歷史活教材</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 明信片 5：花園夜市小遊戲 -->
+        <div class="flip-card h-64 sm:col-span-2 lg:col-span-2" tabindex="0" role="button" aria-label="花園夜市小遊戲明信片，點擊翻轉">
+          <div class="flip-card-inner">
+            <!-- 正面 -->
+            <div class="flip-card-front journal-sheet p-6 flex flex-col justify-between border-b-4 border-b-[#D99B26]">
+              <div class="flex justify-between items-start">
+                <span class="text-4xl">🎯</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#D99B26]/15 text-[#9A6B12]">夜遊重頭戲 #05</span>
+              </div>
+              <div>
+                <h3 class="font-serif-tc text-xl font-black text-[#2C2520] mb-1">花園夜市美食與小遊戲</h3>
+                <p class="text-xs text-[#6B5E54]">與家人並肩同樂的夜晚・走到腳酸也值得</p>
+              </div>
+              <div class="text-xs font-bold text-[#9A6B12] flex items-center justify-end gap-1">
+                <span>點擊翻看小語</span>
+                <span>↻</span>
+              </div>
+            </div>
+            <!-- 背面 -->
+            <div class="flip-card-back bg-gradient-to-r from-[#B84A39] to-[#9A6B12] text-white p-6 flex flex-col justify-between shadow-lg">
+              <div class="flex justify-between items-center border-b border-white/25 pb-2">
+                <span class="font-serif-tc font-bold text-sm">POSTCARD • 花園夜市</span>
+                <span class="text-xs border border-white/50 px-1.5 py-0.5 rounded">FAMILY TIME</span>
+              </div>
+              <p class="text-sm sm:text-base leading-relaxed my-auto font-medium">
+                「晚上和家人一邊聊天、一邊到處尋找好吃的小吃，還一起玩了好幾個趣味小遊戲。雖然最後走得雙腳很酸，但全家人在一起的笑聲，是這個暑假最溫暖的充電！」
+              </p>
+              <div class="text-xs text-amber-100 text-right">—— 珍藏與家人的每一刻</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 5. 溫馨頁尾 -->
+  <!-- ========================================== -->
+  <footer class="border-t border-[#B84A39]/15 bg-[#FFFDF9] py-10 px-4 text-center">
+    <div class="max-w-2xl mx-auto space-y-3">
+      <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#B84A39]/10 text-[#B84A39] text-lg mb-1">
+        🏮
+      </div>
+      <p class="font-serif-tc text-lg sm:text-xl font-black text-[#2C2520] tracking-wide">
+        國三加油・珍藏每一刻美好時光
+      </p>
+      <p class="text-xs sm:text-sm text-[#6B5E54]">
+        帶著台南府城的陽光與家人的陪伴，迎接充實而精彩的國三生活 ✨
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- 互動功能腳本 -->
+  <!-- ========================================== -->
+  <script>
+    // 1. 完整保留一字不漏的原文段落
+    const ORIGINAL_PARAGRAPHS = [
+      "今年暑假，雖然因為即將升上國三，常常要花時間準備課業，生活比以前忙碌許多，但我還是有安排一些時間出去遊玩，讓自己在讀書之餘可以放鬆一下。這個暑假我和家人一起去了台南玩，這趟旅行讓我留下了很深刻的印象。",
+      "到了台南之後，我們先去了安平老街。那裡有很多特色小吃和古老的建築，街上也有許多遊客，氣氛非常熱鬧。我吃了自己很喜歡的牛肉湯、蝦餅和冰淇淋，雖然天氣非常炎熱，但是吃到美食的時候，還是覺得非常開心。之後我們也去了安平古堡，看到以前留下來的歷史建築，讓我對課本上的歷史有了更深的印象。",
+      "晚上，我們到花園夜市逛街。夜市裡有各種各樣的遊戲和小吃，我和家人一邊聊天，一邊到處尋找好吃的東西，還玩了幾個小遊戲。雖然最後走得腳很酸，但是大家都玩得很開心。",
+      "這次旅行對我來說不只是出去玩，也讓我有機會和家人相處。升上國三後，課業壓力可能會變得更大，所以我也更加珍惜和家人一起出去玩的時間。經過這次暑假旅行，我覺得自己不但放鬆了心情，也充滿了繼續努力讀書的力量。希望未來即使課業繁忙，我也能適時安排休息，讓自己的生活更加充實。"
+    ];
+
+    // 2. 作文潤飾參考版本
+    const POLISHED_PARAGRAPHS = [
+      "今年暑假，因為即將升上國三，每天都要花許多時間複習課業，生活比以前緊湊許多。為了不讓自己一直處在緊繃的狀態，我和家人決定安排一趟台南之旅，在讀書之餘徹底放鬆一下，而這趟旅行也為我留下了深刻的回憶。",
+      "抵達台南後，我們的第一站是安平老街。老街兩旁林立著古色古香的紅磚建築，街上遊客絡繹不絕，氣氛十分熱鬧。我品嘗了朝思暮想的牛肉湯，鮮甜軟嫩的滋味讓人回味無窮；香脆可口的蝦餅與清涼消暑的冰淇淋，更在炎熱的午後帶來滿滿的幸福感。接著我們走訪了安平古堡，望著斑駁的城牆與古老的砲台，彷彿穿越時空回到過去，原本歷史課本上生硬的文字，也在這一刻變得鮮活起來。",
+      "到了晚上，我們前往著名的花園夜市。夜市裡燈火通明、人聲鼎沸，攤販的叫賣聲與陣陣食物香氣撲鼻而來。我和家人一邊聊著天，一邊在人群中尋找美食，還一起體驗了懷舊小遊戲。雖然逛到最後雙腳又酸又累，但看著彼此臉上的笑容，心裡卻感到無比滿足。",
+      "這次旅行對我而言不只是單純的觀光，更是一段珍貴的親子時光。升上國三後，課業壓力必然會越來越大，因此我更加珍惜能與家人並肩出遊的每一刻。這趟台南之旅就像一座充電站，不僅洗去了我的疲憊，也為我注入了繼續衝刺的力量。期許未來的自己，即使面對再繁忙的課業，也能懂得適時停下腳步、享受生活，讓國三這一年過得既充實又精彩。"
+    ];
+
+    // DOM 元素參照
+    const essayContentEl = document.getElementById("essay-content");
+    const btnOriginal = document.getElementById("btn-original");
+    const btnPolished = document.getElementById("btn-polished");
+    const versionBadge = document.getElementById("version-badge");
+    const fontSizeBtns = document.querySelectorAll(".font-size-btn");
+    const flipCards = document.querySelectorAll(".flip-card");
+
+    let currentMode = "original"; // 'original' | 'polished'
+
+    // 渲染文章段落
+    function renderEssay(mode) {
+      currentMode = mode;
+      const paragraphs = mode === "original" ? ORIGINAL_PARAGRAPHS : POLISHED_PARAGRAPHS;
+
+      essayContentEl.innerHTML = paragraphs
+        .map((text, idx) => {
+          // 第一段加上手札首字下沉效果
+          const firstParaClass = idx === 0 ? "drop-cap" : "indent-8";
+          return `<p class="${firstParaClass} transition-opacity duration-300">${text}</p>`;
+        })
+        .join("");
+
+      // 更新切換按鈕與狀態標籤樣式
+      if (mode === "original") {
+        btnOriginal.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-[#B84A39] text-white shadow-sm cursor-pointer";
+        btnPolished.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-[#6B5E54] hover:text-[#2C2520] cursor-pointer";
+        versionBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#B84A39]"></span><span>目前顯示：<strong>原始手稿版本</strong>（一字不漏完整保留）</span>`;
+      } else {
+        btnPolished.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-[#D99B26] text-white shadow-sm cursor-pointer";
+        btnOriginal.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-[#6B5E54] hover:text-[#2C2520] cursor-pointer";
+        versionBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#D99B26]"></span><span>目前顯示：<strong>作文潤飾版本</strong>（加入五感描寫與修辭細節）</span>`;
+      }
+    }
+
+    // 綁定版本切換事件
+    btnOriginal.addEventListener("click", () => renderEssay("original"));
+    btnPolished.addEventListener("click", () => renderEssay("polished"));
+
+    // 綁定字體大小調整事件
+    fontSizeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const size = btn.dataset.size;
+
+        // 重置按鈕樣式
+        fontSizeBtns.forEach((b) => {
+          b.className = "font-size-btn px-2.5 py-1 rounded-lg text-xs font-bold text-[#6B5E54] hover:bg-white transition-colors cursor-pointer";
+        });
+        btn.className = "font-size-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#D99B26] text-white shadow-sm transition-colors cursor-pointer";
+
+        // 切換正文字級
+        essayContentEl.classList.remove("text-sm", "sm:text-base", "text-base", "sm:text-lg", "text-lg", "sm:text-xl");
+        if (size === "sm") {
+          essayContentEl.classList.add("text-sm", "sm:text-base");
+        } else if (size === "md") {
+          essayContentEl.classList.add("text-base", "sm:text-lg");
+        } else if (size === "lg") {
+          essayContentEl.classList.add("text-lg", "sm:text-xl");
+        }
+      });
+    });
+
+    // 綁定明信片點擊與鍵盤翻轉互動
+    flipCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          card.classList.toggle("flipped");
+        }
+      });
+    });
+
+    // 初始載入原文版
+    renderEssay("original");
+  </script>
+</body>
+</html>
